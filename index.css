@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink-800 antialiased font-sans;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-ink-900;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-primary-600 text-white shadow-soft hover:bg-primary-700 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply btn border border-ink-200 bg-white text-ink-800 hover:border-primary-400 hover:text-primary-700 hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn text-ink-600 hover:text-primary-700 hover:bg-primary-50;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary-600;
+  }
+  .card {
+    @apply rounded-2xl border border-ink-100 bg-white shadow-soft;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-8;
+  }
+}
+
+.bg-grid {
+  background-image: linear-gradient(to right, rgba(15,23,42,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,23,42,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-radial-primary {
+  background: radial-gradient(60% 60% at 50% 0%, rgba(29,102,241,0.18) 0%, transparent 70%);
+}
+
+.hero-tech {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(34, 204, 235, 0.26), transparent 28%),
+    radial-gradient(circle at 12% 100%, rgba(29, 102, 241, 0.35), transparent 35%),
+    linear-gradient(135deg, #071d3a 0%, #103c64 52%, #0c6f88 100%);
+}
