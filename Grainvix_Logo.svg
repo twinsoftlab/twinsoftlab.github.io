@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000">
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0784df"/><stop offset="1" stop-color="#0875bd"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55b84e"/><stop offset="1" stop-color="#219c70"/></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#278fa0"/><stop offset="1" stop-color="#219b8c"/></linearGradient>
+</defs>
+<rect width="1200" height="1000" fill="#fff"/>
+<g transform="translate(0 10)">
+ <path fill="url(#blue)" d="M522 55 C405 74 300 147 252 259 C194 393 229 535 325 627 C371 671 428 700 495 712 L515 553 C434 534 375 468 365 385 C350 271 415 183 531 151 Z"/>
+ <path fill="url(#blue)" d="M365 385 L565 385 L579 706 C496 696 429 664 381 612 C331 558 302 482 302 402 Z"/>
+ <path fill="url(#green)" d="M822 711 C944 632 1015 504 1015 354 L1015 55 C898 93 815 172 772 281 C734 379 739 488 782 584 L822 711 Z"/>
+ <path fill="#fff" d="M823 582 L950 236 L779 484 L706 385 L670 385 Z"/>
+ <path fill="url(#teal)" d="M580 68 C604 173 627 271 658 365 C686 449 722 510 770 565" fill="none" stroke="url(#teal)" stroke-width="12" stroke-linecap="round"/>
+ <g fill="url(#teal)">
+  <ellipse cx="605" cy="190" rx="23" ry="39" transform="rotate(-27 605 190)"/>
+  <ellipse cx="657" cy="235" rx="22" ry="38" transform="rotate(22 657 235)"/>
+  <ellipse cx="638" cy="288" rx="23" ry="39" transform="rotate(-30 638 288)"/>
+  <ellipse cx="691" cy="332" rx="23" ry="39" transform="rotate(22 691 332)"/>
+  <ellipse cx="674" cy="387" rx="23" ry="39" transform="rotate(-28 674 387)"/>
+  <ellipse cx="724" cy="427" rx="23" ry="38" transform="rotate(24 724 427)"/>
+  <ellipse cx="708" cy="475" rx="22" ry="36" transform="rotate(-28 708 475)"/>
+  <ellipse cx="755" cy="511" rx="21" ry="34" transform="rotate(25 755 511)"/>
+ </g>
+</g>
+<text x="600" y="835" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="178" font-weight="700" letter-spacing="-7"><tspan fill="#087ed0">Grain</tspan><tspan fill="#4caf50">Vix</tspan></text>
+<text x="600" y="905" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="43" fill="#67827d">Developed by TwinSoft</text>
+</svg>
