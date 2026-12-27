@@ -1,0 +1,202 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-midnight-950: #080f18;
+  --color-midnight-900: #0b1320;
+  --color-midnight-850: #101b2c;
+  --color-midnight-800: #16243a;
+  --color-navy-950: #0e263f;
+  --color-navy-900: #123457;
+  --color-navy-800: #18436d;
+  --color-navy-700: #205f92;
+  --color-blue-600: #24658f;
+  --color-cyan-500: #38a8cd;
+  --color-cyan-600: #227996;
+  --color-cyan-100: #e7f4f8;
+  --color-cyan-50: #f2f9fb;
+  --color-surface: #f5f7fa;
+  --color-border-hairline: #dce3eb;
+  --color-border-strong: #c2cedb;
+  --color-ink: #0f2236;
+  --color-ink-body: #3d5266;
+  --color-ink-muted: #5b7083;
+}
+
+:root {
+  --tsl-bg: #ffffff;
+  --tsl-surface-alt: #f5f7fa;
+  --tsl-fg: #0f2236;
+  --tsl-fg-muted: #4a6073;
+  --tsl-border: #dce3eb;
+  --tsl-brand-navy: #123457;
+  --tsl-brand-steel: #205f92;
+  --tsl-brand-cyan: #2a8fb2;
+  --tsl-btn-bg: #123457;
+  --tsl-btn-bg-hover: #0e2844;
+  --tsl-btn-fg: #ffffff;
+  --tsl-focus: #205f92;
+}
+
+.dark {
+  --tsl-bg: #0b1320;
+  --tsl-surface-alt: #0f1a2a;
+  --tsl-fg: #f1f5f9;
+  --tsl-fg-muted: #94a3b8;
+  --tsl-border: #1e2d42;
+  --tsl-brand-navy: #123457;
+  --tsl-brand-steel: #38a8cd;
+  --tsl-brand-cyan: #38a8cd;
+  --tsl-btn-bg: #f1f5f9;
+  --tsl-btn-bg-hover: #ffffff;
+  --tsl-btn-fg: #0b1320;
+  --tsl-focus: #38a8cd;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--tsl-bg);
+    color: var(--tsl-fg);
+    overflow-x: clip;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tsl-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.enterprise-canvas {
+  background-color: var(--tsl-bg);
+}
+
+/* Crisp flat architectural panel (kept class name for compatibility with subpages) */
+.glass-panel {
+  background-color: #ffffff;
+  border: 1px solid #dce3eb;
+  box-shadow: 0 1px 2px rgba(15, 34, 54, 0.04);
+}
+
+.dark .glass-panel {
+  background-color: #101b2c;
+  border: 1px solid #1e2d42;
+  box-shadow: none;
+}
+
+.glass-panel-hover {
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: #b7c8d8;
+  box-shadow: 0 8px 24px -16px rgba(15, 34, 54, 0.14);
+}
+
+.dark .glass-panel-hover:hover {
+  border-color: #2f4663;
+  background-color: #142236;
+  box-shadow: none;
+}
+
+/* Restrained solid brand accent (replaces rainbow AI gradient text) */
+.text-gradient-cyan {
+  color: #205f92;
+}
+
+.dark .text-gradient-cyan {
+  color: #5ec1df;
+}
+
+/* Authoritative solid corporate button (replaces neon glowing CTA) */
+.btn-primary-glow {
+  background-color: var(--tsl-btn-bg);
+  color: var(--tsl-btn-fg);
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.btn-primary-glow:hover {
+  background-color: var(--tsl-btn-bg-hover);
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-reveal {
+  animation: panelReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary-glow:hover {
+    transform: none;
+  }
+
+  .animate-spin-slow {
+    animation: none;
+  }
+}
+
