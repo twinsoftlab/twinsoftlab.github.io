@@ -29,19 +29,22 @@ interface WindowsDownloadInfo {
 
 const WINDOWS_DOWNLOADS: Record<ProductSlug, WindowsDownloadInfo> = {
   "salevix-one": {
-    installerFile: "SalevixONE-Setup-x64.exe",
+    installerFile: "Salevix-ONE-Setup-0.9.63-x64.exe",
+    releaseUrl: "https://github.com/twinsoftlab/twinsoftlab.github.io/releases/download/v0.9.63/Salevix-ONE-Setup-0.9.63-x64.exe",
     requirements: "Windows 10 / 11 · 64-bit · Offline-first desktop app",
     packageNote:
       "Complete retail ERP with barcode POS billing, inventory, ledgers, and staff controls.",
   },
   grainvix: {
-    installerFile: "Grainvix-1.3.2-Setup-x64.exe",
+    installerFile: "GrainVix-Setup-1.3.1.exe",
+    releaseUrl: "https://github.com/twinsoftlab/twinsoftlab.github.io/releases/download/v1.3.1/GrainVix-Setup-1.3.1.exe",
     requirements: "Windows 10 / 11 · 64-bit · Version 1.3.2",
     packageNote:
       "Galla mandi desktop suite for arrivals, deals, commissions, and daily market sheets.",
   },
   anyvix: {
-    installerFile: "Anyvix-Setup-x64.exe",
+    installerFile: "AnyVixSetup-win-x64-0.2.0.0.exe",
+    releaseUrl: "https://github.com/twinsoftlab/twinsoftlab.github.io/releases/download/anyvix-v0.2.0.0/AnyVixSetup-win-x64-0.2.0.0.exe",
     requirements: "Windows 10 / 11 · 64-bit · Remote support client",
     packageNote:
       "Encrypted remote desktop connections for retail counters, branches, and office PCs.",
