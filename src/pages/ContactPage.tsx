@@ -64,25 +64,26 @@ export function ContactPage() {
 
     setSubmitting(true);
     try {
-      const response = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validation.data),
+      const fields = new URLSearchParams({
+        shop: validation.data.companyName || validation.data.senderName,
+        contact: validation.data.senderEmail,
+        message: [
+          `Name: ${validation.data.senderName}`,
+          `Topic: ${validation.data.topic}`,
+          validation.data.location ? `Location: ${validation.data.location}` : "",
+          validation.data.message,
+        ].filter(Boolean).join("\n\n"),
       });
-      const payload = (await response.json()) as {
-        ok?: boolean;
-        id?: string;
-        topic?: string;
-        error?: string;
-      };
-      if (!response.ok || !payload.ok || !payload.id) {
-        setFormError(
-          payload.error ||
-            `We couldn't send your message just now. Please email us directly at ${COMPANY.email}.`
-        );
-        return;
-      }
-      setReceipt({ id: payload.id, topic: payload.topic ?? validation.data.topic });
+      await fetch("https://script.google.com/macros/s/AKfycbzyUBCaR7pVOxmSwUk5nYAF27RcHTUz8IfbUzZ0imI0t9Np56PEhS7u1GLJ0O2n82ZNUA/exec", {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: fields.toString(),
+      });
+      setReceipt({
+        id: `TW-${Date.now().toString(36).toUpperCase()}`,
+        topic: validation.data.topic,
+      });
     } catch {
       setFormError(
         `We couldn't reach the server right now. Please email us directly at ${COMPANY.email}.`
