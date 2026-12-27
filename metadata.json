@@ -1,0 +1,6 @@
+{
+  "name": "TwinSoft Lab",
+  "description": "TwinSoft Lab builds focused business software including Salevix ONE, Grainvix, Anyvix, and Retailvix POS—from the shop counter to the grain market.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

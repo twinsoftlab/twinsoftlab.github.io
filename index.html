@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#040b18" />
+    <title>TwinSoft Lab — Software that runs your shop</title>
+    <meta
+      name="description"
+      content="TwinSoft Lab creates focused business software—Salevix ONE, Grainvix, Anyvix, Retailvix POS, and PestVix—helping businesses sell, manage, connect and grow."
+    />
+    <meta property="og:title" content="TwinSoft Lab — Software that runs your shop" />
+    <meta
+      property="og:description"
+      content="One company. Every business. Focused software for retail shops, supermarkets, grain markets, pesticide stores, and remote support teams."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/aistudio/twinsoftlab-logo_d5f81455.jpg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("tsl-theme");
+          var mode = saved === "light" ? "light" : "dark";
+          var root = document.documentElement;
+          root.classList.toggle("dark", mode === "dark");
+          root.setAttribute("data-theme", mode);
+          root.style.colorScheme = mode;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute("content", mode === "dark" ? "#040b18" : "#f8fbfe");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-[#39A8C6]/25 selection:text-[#0C243B] dark:selection:text-[#F8FAFC]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
